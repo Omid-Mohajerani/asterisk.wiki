@@ -190,3 +190,9 @@ Traceback (most recent call last):
            ~~~~~~~~^^^
 IndexError: list index out of range
 ```
+
+## Sound file
+
+copy sound file to /var/lib/asterisk/sound/sounds/ folder 
+File format should be 16bit mono 8khz
+
