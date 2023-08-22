@@ -152,11 +152,11 @@ reload dialplan
 ```console
 asterisk -rx "dialplan reload"
 ```
-## Client.py
-copy Client.py in /var/lib/asterisk/agi-bin/
+## client.py
+copy client.py in /var/lib/asterisk/agi-bin/
 and make it executable 
 ```console
-chmod +x /var/lib/asterisk/agi-bin/Client.py
+chmod +x /var/lib/asterisk/agi-bin/client.py
 ```
 ## Install python3 module
 ```console
