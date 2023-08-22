@@ -167,7 +167,7 @@ pip3 install   pyst2 --break-system-packages
 ```
 ## test client.py
 It should not give you any library errors. output should be like: 
-'''console
+```console
 root@static:~# python3 /var/lib/asterisk/agi-bin/client.py
 ARGS: ['/var/lib/asterisk/agi-bin/client.py']
 
