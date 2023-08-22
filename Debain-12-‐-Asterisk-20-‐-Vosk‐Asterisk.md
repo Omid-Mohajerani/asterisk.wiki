@@ -47,3 +47,8 @@ Module                         Description                              Use Coun
 res_speech_vosk.so             Vosk Speech Engine                       0          Running              core
 1 modules loaded
 ```
+## change vosk server
+```console
+vim /etc/asterisk/res_speech_vosk.conf
+```
+and change the url to your server. default is url = ws://localhost:2700
