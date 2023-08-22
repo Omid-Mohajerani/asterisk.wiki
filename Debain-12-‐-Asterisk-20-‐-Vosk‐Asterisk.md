@@ -196,3 +196,6 @@ IndexError: list index out of range
 copy sound file to /var/lib/asterisk/sound/sounds/ folder 
 File format should be 16bit mono 8khz
 
+## Firewall
+Block access from all sources except your ip address ( in your network firewall) 
+
