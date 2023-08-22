@@ -155,4 +155,9 @@ asterisk -rx "dialplan reload"
 ## Client.py
 copy client.py in /var/lib/asterisk/mdoules
 
-## Install python
+## Install python3 module
+```console
+apt -y install python3-pip
+pip3 install  websocket --break-system-packages
+ pip3 install  websocket-client --break-system-packages
+```
