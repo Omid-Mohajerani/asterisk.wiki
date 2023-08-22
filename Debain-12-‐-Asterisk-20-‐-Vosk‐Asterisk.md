@@ -149,13 +149,13 @@ exten => 100,1,Answer
      same => n,Goto(internal,100,loop_and_listen)
 ```
 reload dialplan 
-```
+```console
 asterisk -rx "dialplan reload"
 ```
 ## Client.py
 copy Client.py in /var/lib/asterisk/agi-bin/
 and make it executable 
-```
+```console
 chmod +x /var/lib/asterisk/agi-bin/Client.py
 ```
 ## Install python3 module
