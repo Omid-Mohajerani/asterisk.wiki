@@ -1,0 +1,20 @@
+```
+apt -y upgrade
+sudo apt -y install git vim curl wget libnewt-dev libssl-dev libncurses5-dev subversion libsqlite3-dev build-essential libjansson-dev libxml2-dev uuid-dev sox speex
+cd /usr/local/src
+wget -c http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-20-current.tar.gz
+tar -xvf asterisk-20-current.tar.gz
+cd asterisk-20.4.0/
+./contrib/scripts/get_mp3_source.sh
+./contrib/scripts/install_prereq install
+cd /usr/local/src/asterisk-20.4.0/
+./configure
+make menuselect.makeopts
+menuselect/menuselect --enable app_macro menuselect.makeopts
+menuselect/menuselect --enable CORE-SOUNDS-EN-WAV menuselect.makeopts
+menuselect/menuselect --enable EXTRA-SOUNDS-EN-WAV menuselect.makeopts
+menuselect/menuselect --enable format_mp3 menuselect.makeopts
+make
+make install
+make config
+make samples
