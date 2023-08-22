@@ -57,7 +57,7 @@ and change the url to your server. default is url = ws://localhost:2700
 vim /etc/asterisk/pjsip.conf
 ```
 Add to the end of the file 
-```json
+```
 [8000]
 type=endpoint
 context=from-external
