@@ -1,4 +1,5 @@
-```
+## Installing Asterisk 
+```console
 apt -y upgrade
 sudo apt -y install git vim curl wget libnewt-dev libssl-dev libncurses5-dev subversion libsqlite3-dev build-essential libjansson-dev libxml2-dev uuid-dev sox speex
 cd /usr/local/src
@@ -18,3 +19,25 @@ make
 make install
 make config
 make samples
+```
+## Installing vosk-asterisk
+```console
+cd /usr/local/src/
+git clone https://github.com/alphacep/vosk-asterisk.git
+cd vosk-asterisk/
+./bootstrap
+./configure --with-asterisk=/usr/local/src/asterisk-20.4.0/ --prefix=/usr/src/
+make
+make install
+```
+## Copy vosk-asterisk module and config file
+```console
+cp /usr/local/src/vosk-asterisk/conf/res_speech_vosk.conf /etc/asterisk/
+cp /usr/src/lib/asterisk/modules/res_speech_vosk.so /usr/lib/asterisk/modules/
+```
+## reload and verify
+```
+asterisk -rx "module load res_speech_vosk.so
+asterisk -rx "module show like vosk"
+```
+
