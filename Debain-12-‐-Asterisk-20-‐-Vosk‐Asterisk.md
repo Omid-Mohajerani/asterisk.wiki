@@ -58,26 +58,97 @@ vim /etc/asterisk/pjsip.conf
 ```
 Add to the end of the file 
 ```
-[8000]
+[8001]
 type=endpoint
 context=from-external
 disallow=all
 allow=ulaw
 transport=transport-udp
-auth=8000
-aors=8000
+auth=8001
+aors=8001
 
-[8000]
+[8001]
 type=auth
 auth_type=userpass
 password=nUZsT&V1r58q
-username=8000
+username=8001
 
-[8000]
+[8001]
 type=aor
 max_contacts=1
+
+[8002]
+type=endpoint
+context=from-external
+disallow=all
+allow=ulaw
+transport=transport-udp
+auth=8002
+aors=8002
+
+[8002]
+type=auth
+auth_type=userpass
+password=nUZsT&V1r58q
+username=8002
+
+[8002]
+type=aor
+max_contacts=2
+
 ```
 and reload asteirsk
 ```console
 asterisk -rx "pjsip reload"
+```
+## Adding dialplan
+```console
+vim /etc/asterisk/extensions.conf
+```
+Add to the end of the file 
+```
+[from-internal]
+exten => 100,1,Answer
+     same => n,Wait(1)
+     same => n,Playback(sounds/hello)
+     same => n,SET(AI_SOUND_PATH=silence/1)
+     same => n,SET(AI_NEXT_STATE=0)
+     same => n(loop_and_listen),SpeechCreate
+     same => n,SpeechBackground(${AI_SOUND_PATH})
+     same => n,Verbose(0,Result was ${SPEECH_TEXT(0)})
+     same => n,GotoIf($[ ${AI_NEXT_STATE} = 1000 ]?ai_hangup)
+     same => n,GotoIf($[ ${AI_NEXT_STATE} = 2000 ]?XFER)
+     same => n,AGI(client.py,${SPEECH_TEXT(0)},${AI_NEXT_STATE})
+     same => n,NoOP( ------------------------------------- )
+     same => n,NoOp( NEXT STATE : ${AI_NEXT_STATE} )
+     same => n,NoOp( Sound PATH : ${AI_SOUND_PATH} )
+     same => n,NoOp( TIMEOUT    : ${AI_TIMEOUT} )
+     same => n,NoOp( Listen FLAG: ${AI_LISTEN_FLAG} )
+     same => n,SET(AI_SOUND_PATH=${AI_SOUND_PATH})
+     same => n,SET(AI_NEXT_STATE=${AI_NEXT_STATE})
+     same => n,GotoIf($[ ${AI_LISTEN_FLAG} = False ]?loop_and_ignore:loop_and_listen)
+     same => n,Goto(internal,100,loop_and_listen)
+     same => n(ai_hangup),Hangup()
+     same => n(XFER),Dial(PJSIP/8002)
+     same => n(loop_and_ignore),SpeechCreate
+     same => n,NoOp(----- We play and ignore ------- )
+     same => n,Playback(${AI_SOUND_PATH})
+     same => n,SpeechBackground(silence/1)
+     same => n,Verbose(0,Result was ${SPEECH_TEXT(0)})
+     same => n,GotoIf($[ ${AI_NEXT_STATE} = 1000 ]?ai_hangup)
+     same => n,GotoIf($[ ${AI_NEXT_STATE} = 2000 ]?XFER)
+     same => n,AGI(client.py,${SPEECH_TEXT(0)},${AI_NEXT_STATE})
+     same => n,NoOP( ------------------------------------- )
+     same => n,NoOp( NEXT STATE : ${AI_NEXT_STATE} )
+     same => n,NoOp( Sound PATH : ${AI_SOUND_PATH} )
+     same => n,NoOp( TIMEOUT    : ${AI_TIMEOUT} )
+     same => n,NoOp( Listen FLAG: ${AI_LISTEN_FLAG} )
+     same => n,SET(AI_SOUND_PATH=${AI_SOUND_PATH})
+     same => n,SET(AI_NEXT_STATE=${AI_NEXT_STATE})
+     same => n,GotoIf($[ ${AI_LISTEN_FLAG} = false ]?loop_and_ignore:loop_and_listen)
+     same => n,Goto(internal,100,loop_and_listen)
+```
+reload dialplan 
+```
+asterisk -rx "dialplan reload"
 ```
