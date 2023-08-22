@@ -160,7 +160,33 @@ chmod +x /var/lib/asterisk/agi-bin/Client.py
 ```
 ## Install python3 module
 ```console
-apt -y install pipx
-pipx install  websocket 
-pipx install  websocket-client 
+apt install python3-websockets
+apt install 
+apt install python3-pip
+pip3 install   pyst2 --break-system-packages
+```
+## test client.py
+It should not give you any library errors. output should be like: 
+'''console
+root@static:~# python3 /var/lib/asterisk/agi-bin/client.py
+ARGS: ['/var/lib/asterisk/agi-bin/client.py']
+
+ENV LINE:
+class AGI: self.env = {}
+Traceback (most recent call last):
+  File "/var/lib/asterisk/agi-bin/client.py", line 80, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 653, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/var/lib/asterisk/agi-bin/client.py", line 44, in main
+    text = sys.argv[1]
+           ~~~~~~~~^^^
+IndexError: list index out of range
 ```
