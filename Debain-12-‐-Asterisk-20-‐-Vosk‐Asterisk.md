@@ -36,8 +36,14 @@ cp /usr/local/src/vosk-asterisk/conf/res_speech_vosk.conf /etc/asterisk/
 cp /usr/src/lib/asterisk/modules/res_speech_vosk.so /usr/lib/asterisk/modules/
 ```
 ## reload and verify
-```
+```console
 asterisk -rx "module load res_speech_vosk.so
 asterisk -rx "module show like vosk"
 ```
-
+Output should be like 
+```console
+root@static:/usr/local/src/vosk-asterisk/res-speech-vosk# asterisk -rx "module show like vosk"
+Module                         Description                              Use Count  Status      Support Level
+res_speech_vosk.so             Vosk Speech Engine                       0          Running              core
+1 modules loaded
+```
