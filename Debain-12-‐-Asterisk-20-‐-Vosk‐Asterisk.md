@@ -160,7 +160,7 @@ chmod +x /var/lib/asterisk/agi-bin/Client.py
 ```
 ## Install python3 module
 ```console
-apt -y install python3-pip
-pip3 install  websocket --break-system-packages
-pip3 install  websocket-client --break-system-packages
+apt -y install pipx
+pipx install  websocket 
+pipx install  websocket-client 
 ```
