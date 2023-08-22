@@ -52,3 +52,32 @@ res_speech_vosk.so             Vosk Speech Engine                       0       
 vim /etc/asterisk/res_speech_vosk.conf
 ```
 and change the url to your server. default is url = ws://localhost:2700
+## Create a pjsip user for softphone
+```console
+vim /etc/asterisk/pjsip.conf
+```
+Add to the end of the file 
+```json
+[8000]
+type=endpoint
+context=from-external
+disallow=all
+allow=ulaw
+transport=transport-udp
+auth=8000
+aors=8000
+
+[8000]
+type=auth
+auth_type=userpass
+password=nUZsT&V1r58q
+username=8000
+
+[8000]
+type=aor
+max_contacts=1
+```
+and reload asteirsk
+```console
+asterisk -rx "pjsip reload"
+```
