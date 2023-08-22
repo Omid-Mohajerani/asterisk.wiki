@@ -152,3 +152,7 @@ reload dialplan
 ```
 asterisk -rx "dialplan reload"
 ```
+## Client.py
+copy client.py in /var/lib/asterisk/mdoules
+
+## Install python
